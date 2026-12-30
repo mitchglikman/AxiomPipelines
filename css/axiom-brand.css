@@ -1,0 +1,121 @@
+/* Axiom Pipelines brand styles. Rules and reasoning: docs/brand/STYLE_GUIDE.md
+   Load this after the site's existing stylesheet. All classes start with ax- so nothing collides. */
+
+:root {
+  /* Reds, dark to light */
+  --ax-oxblood: #55191D;      /* brand color: hero, nav, footer, headings */
+  --ax-red-1: #6F292D;        /* pipe 1, dividers on oxblood */
+  --ax-red-2: #86393C;        /* pipe 2 */
+  --ax-red-3: #9C4D4E;        /* pipe 3 */
+  --ax-red-4: #B56A68;        /* pipe 4: shapes only, never text */
+  --ax-blush: #F2CDC4;        /* accent on oxblood: main button, LLC, links */
+  --ax-brick: #9A3134;        /* actions on light backgrounds */
+  --ax-brick-dark: #7F2529;   /* hover for brick */
+
+  /* Neutrals */
+  --ax-cream: #FBF4F1;        /* text and icons on oxblood */
+  --ax-white: #FFFFFF;        /* page and cards */
+  --ax-mist: #F8F9FB;         /* alternate section background */
+  --ax-ink: #2B1719;          /* strongest text on light */
+  --ax-text: #5C5052;         /* body text on light */
+  --ax-line: #E6DEDF;         /* decorative borders */
+  --ax-control: #8C7B7D;      /* form field borders */
+
+  /* Type */
+  --ax-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ax-display: clamp(2.75rem, 6.1vw, 5.5rem);
+  --ax-display-2: clamp(2.25rem, 5vw, 4.5rem);
+  --ax-h2: clamp(1.875rem, 3vw, 2.5rem);
+  --ax-h3: 1.375rem;
+  --ax-lead: clamp(1.125rem, 1.7vw, 1.5rem);
+  --ax-body: 1.0625rem;
+  --ax-small: 0.9375rem;
+
+  /* Space, shape */
+  --ax-s1: 8px;  --ax-s2: 16px; --ax-s3: 24px; --ax-s4: 32px;
+  --ax-s5: 48px; --ax-s6: 64px; --ax-s7: 96px;
+  --ax-r-input: 8px; --ax-r-card: 12px; --ax-r-tile: 20px; --ax-r-pill: 999px;
+  --ax-shadow: 0 4px 20px rgba(43, 23, 25, .08);
+}
+
+/* ---------- Navigation: same red as the hero, so the two read as one field ---------- */
+.ax-nav { background: var(--ax-oxblood); color: var(--ax-cream); font: 500 1rem/1.2 var(--ax-font); box-shadow: none; }
+.ax-nav a { color: var(--ax-cream); text-decoration: none; }
+.ax-nav a:hover { color: var(--ax-blush); }
+
+/* ---------- Hero ----------
+   The artwork's background is exactly --ax-oxblood, so the image never needs to fill the hero.
+   The flat color carries on past its edges with no visible seam. */
+.ax-hero {
+  box-sizing: border-box; position: relative; display: flex; align-items: center;
+  min-height: max(100vh, 560px); min-height: max(100svh, 560px);
+  padding: 96px clamp(24px, 6.75vw, 97px) 64px;
+  background: var(--ax-oxblood) url("../images/hero/axiom-hero-desktop.webp") center / cover no-repeat;
+  color: var(--ax-cream); font-family: var(--ax-font);
+}
+.ax-hero::before, .ax-hero::after { content: none; }   /* no overlay, tint or curve */
+.ax-hero__text { max-width: 48vw; }
+.ax-hero__title { margin: 0; font-size: var(--ax-display); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: inherit; }
+.ax-hero__line2 { display: block; font-size: var(--ax-display-2); }
+.ax-hero__llc { color: var(--ax-blush); }
+.ax-hero__lead { margin: 22px 0 34px; font-size: var(--ax-lead); line-height: 1.45; color: inherit; }
+
+/* Squarer windows and sideways phones: show the whole image, anchored bottom right, instead of cropping its sides */
+@media (max-aspect-ratio: 16/10), (max-height: 560px) {
+  .ax-hero { background-size: 100% auto; background-position: right bottom; }
+}
+/* Phones and upright tablets: pipes sit under the text */
+@media (max-width: 820px) and (orientation: portrait) {
+  .ax-hero {
+    align-items: flex-start; min-height: max(100vh, 660px); min-height: max(100svh, 660px); padding-top: 104px;
+    background-image: url("../images/hero/axiom-hero-phone.webp"); background-position: center bottom;
+  }
+  .ax-hero__text { max-width: none; }
+  .ax-hero__lead { margin: 14px 0 24px; }
+}
+
+/* ---------- Buttons ---------- */
+.ax-btn {
+  display: inline-block; padding: 17px 32px; border: 0; border-radius: var(--ax-r-pill);
+  font: 600 1rem/1.25 var(--ax-font); text-align: center; text-decoration: none; cursor: pointer;
+  background: var(--ax-brick); color: var(--ax-white);
+}
+.ax-btn:hover { background: var(--ax-brick-dark); color: var(--ax-white); }
+.ax-btn--on-red { background: var(--ax-blush); color: var(--ax-oxblood); }
+.ax-btn--on-red:hover { background: var(--ax-cream); color: var(--ax-oxblood); }
+.ax-btn--block { display: block; width: 100%; }
+
+/* ---------- Focus: always visible ---------- */
+:where(.ax-nav, .ax-hero, .ax-footer) :focus-visible { outline: 3px solid var(--ax-cream); outline-offset: 3px; }
+:where(.ax-section) :focus-visible { outline: 3px solid var(--ax-oxblood); outline-offset: 3px; }
+
+/* ---------- Sections ---------- */
+.ax-section { padding: var(--ax-s7) var(--ax-s4); background: var(--ax-white); color: var(--ax-text); font: 400 var(--ax-body)/1.75 var(--ax-font); }
+.ax-section--mist { background: var(--ax-mist); }
+.ax-section h2 { margin: 0 0 var(--ax-s5); font-size: var(--ax-h2); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; text-align: center; color: var(--ax-oxblood); }
+.ax-section h3 { margin: 0 0 var(--ax-s2); font-size: var(--ax-h3); line-height: 1.35; font-weight: 700; color: var(--ax-oxblood); }
+.ax-section a:not(.ax-btn):not(.ax-card) { color: var(--ax-brick); }
+.ax-wrap { max-width: 1120px; margin-inline: auto; }
+
+/* ---------- Service cards ---------- */
+.ax-cards { display: grid; gap: var(--ax-s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.ax-card { display: block; padding: var(--ax-s4); border-radius: var(--ax-r-card); background: var(--ax-white); box-shadow: var(--ax-shadow); color: var(--ax-text); text-decoration: none; }
+.ax-card p { margin: 0; font-size: 1rem; line-height: 1.7; }
+.ax-card__icon { display: block; width: 72px; height: 72px; margin-bottom: var(--ax-s3); }
+a.ax-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Forms ---------- */
+.ax-form { max-width: 640px; margin-inline: auto; padding: var(--ax-s4); border-radius: var(--ax-r-card); background: var(--ax-white); box-shadow: var(--ax-shadow); }
+.ax-field { margin-bottom: var(--ax-s3); }
+.ax-field label { display: block; margin-bottom: 6px; font-size: var(--ax-small); font-weight: 600; color: var(--ax-ink); }
+.ax-field input, .ax-field textarea, .ax-field select {
+  box-sizing: border-box; width: 100%; padding: 13px 14px; border: 1px solid var(--ax-control); border-radius: var(--ax-r-input);
+  font: 400 1rem/1.4 var(--ax-font); color: var(--ax-ink); background: var(--ax-white);
+}
+.ax-field__error { margin: 6px 0 0; font-size: var(--ax-small); font-weight: 600; color: var(--ax-brick); }
+
+/* ---------- Footer ---------- */
+.ax-footer { padding: var(--ax-s6) var(--ax-s4) var(--ax-s4); background: var(--ax-oxblood); color: var(--ax-cream); font: 400 var(--ax-small)/1.7 var(--ax-font); }
+.ax-footer h4 { margin: 0 0 var(--ax-s1); font-size: 1rem; font-weight: 700; color: var(--ax-cream); }
+.ax-footer a:not(.ax-btn) { color: var(--ax-blush); }
+.ax-footer__legal { margin-top: var(--ax-s5); padding-top: var(--ax-s3); border-top: 1px solid var(--ax-red-2); }

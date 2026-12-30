@@ -51,25 +51,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // ===========================
-    // Navbar Scroll Effect
-    // ===========================
-    let lastScroll = 0;
-    const navbar = document.querySelector('.navbar');
-
-    window.addEventListener('scroll', function() {
-        const currentScroll = window.pageYOffset;
-
-        // Add shadow when scrolled
-        if (currentScroll > 10) {
-            navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.15)';
-        } else {
-            navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-        }
-
-        lastScroll = currentScroll;
-    });
-
-    // ===========================
     // Scroll Animation Observer
     // ===========================
     const observerOptions = {
@@ -191,10 +172,11 @@ document.addEventListener('DOMContentLoaded', function() {
             top: 100px;
             right: 20px;
             padding: 1rem 2rem;
-            background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
-            color: white;
-            border-radius: 5px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background: ${type === 'error' ? 'var(--ax-brick)' : 'var(--ax-oxblood)'};
+            color: var(--ax-white);
+            font: 600 1rem/1.5 var(--ax-font);
+            border-radius: var(--ax-r-input);
+            box-shadow: var(--ax-shadow);
             z-index: 10000;
             animation: slideIn 0.3s ease;
             max-width: 350px;
@@ -232,25 +214,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // ===========================
-    // Service Cards Click Analytics
-    // ===========================
-    const serviceCards = document.querySelectorAll('.service-card-wrapper');
-    serviceCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const serviceName = this.querySelector('.service-title').textContent;
-            console.log('Service clicked:', serviceName);
-            
-            // TODO: Add analytics tracking
-            // gtag('event', 'service_click', {
-            //     'service_name': serviceName
-            // });
-        });
-    });
-
-    // ===========================
     // CTA Button Tracking
     // ===========================
-    const ctaButtons = document.querySelectorAll('.cta-button, .footer-cta-button');
+    const ctaButtons = document.querySelectorAll('.ax-hero .ax-btn, .ax-footer .ax-btn');
     ctaButtons.forEach(button => {
         button.addEventListener('click', function() {
             console.log('CTA clicked:', this.textContent);
@@ -266,14 +232,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize on Load
     // ===========================
     console.log('Axiom Pipelines website initialized');
-    
-    // Add initial visible class to hero content
-    setTimeout(function() {
-        const heroContent = document.querySelector('.hero-content');
-        if (heroContent) {
-            heroContent.classList.add('visible');
-        }
-    }, 100);
 });
 
 // ===========================
